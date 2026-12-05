@@ -1,0 +1,54 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+.output/
+
+# Environment and secrets — never commit real values (see .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+
+# Test artefacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+qa/screenshots/
+
+# Private business material — must never be committed or served publicly
+*.pdf
+*.xlsx
+*.xls
+*.csv
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.xlsx
+private/
+evidence/
+backups/
+*.dump
+*.sql.gz
+*.backup
+
+# Legacy local backup of the previous static site
+_backup-old-site/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+npm-debug.log*
+*.tmp
+scratchpad/
+
+# Local AI-tooling config (machine-specific)
+.claude/

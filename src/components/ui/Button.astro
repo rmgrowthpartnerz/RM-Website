@@ -1,0 +1,60 @@
+---
+/**
+ * The single button/link primitive. Always renders a real link or button —
+ * never a dead element — and keeps a 44px minimum touch target.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'onDark';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  /** Analytics event name, e.g. audit_cta_click (Blueprint p.20). */
+  event?: string;
+  arrow?: boolean;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+  event,
+  arrow = false,
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] font-semibold no-underline transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 disabled:cursor-not-allowed disabled:opacity-60';
+const sizes = { md: 'px-5 py-2.5 text-[0.9375rem]', lg: 'px-6 py-3.5 text-base' };
+const variants = {
+  primary: 'bg-cobalt text-white shadow-sm hover:bg-cobalt-700',
+  secondary: 'border border-border bg-white text-navy hover:border-cobalt hover:text-cobalt',
+  ghost: 'text-cobalt hover:bg-ice',
+  onDark: 'border border-white/40 bg-white/10 text-white hover:bg-white/20',
+};
+const classes = [base, sizes[size], variants[variant], className].join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes} data-event={event} {...rest}>
+    <slot />
+    {arrow && (
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M3 8h10m0 0L9 4m4 4-4 4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )}
+  </a>
+) : (
+  <button type={type} class={classes} data-event={event} {...rest}>
+    <slot />
+  </button>
+)}

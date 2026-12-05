@@ -1,0 +1,146 @@
+---
+import Logo from './Logo.astro';
+import Button from '../ui/Button.astro';
+import { primaryNav, ctas, isActivePath, routes } from '@/lib/site/config';
+
+const current = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-border/80 bg-white/95 backdrop-blur-sm">
+  <a
+    href="#main"
+    class="sr-only-focusable absolute top-2 left-2 z-50 rounded bg-navy px-4 py-2 text-white"
+  >
+    Skip to content
+  </a>
+  <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+    <a href={routes.home} class="shrink-0 no-underline">
+      <Logo />
+      <span class="sr-only"> — home</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {primaryNav.map((item) => {
+          const active = isActivePath(current, item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium no-underline transition-colors',
+                  active ? 'text-cobalt' : 'text-navy hover:text-cobalt',
+                ]}
+              >
+                {item.label}
+                {active && (
+                  <span
+                    class="absolute inset-x-3 bottom-1.5 h-0.5 rounded bg-cobalt"
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block">
+        <Button href={ctas.bookCall.href} event="booking_cta_click">
+          {ctas.bookCall.label}
+        </Button>
+      </div>
+      <button
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] border border-border text-navy xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only" data-nav-label>
+          Open menu
+        </span>
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path data-icon-open d="M4 7h16M4 12h16M4 17h16"></path>
+          <path data-icon-close class="hidden" d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav"
+    class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white xl:hidden"
+    data-nav-panel
+  >
+    <nav aria-label="Mobile" class="container-site py-4">
+      <ul class="flex flex-col">
+        {primaryNav.map((item) => {
+          const active = isActivePath(current, item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-12 items-center border-b border-border/70 text-base font-medium no-underline',
+                  active ? 'text-cobalt' : 'text-navy',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <Button href={ctas.bookCall.href} event="booking_cta_click" size="lg">
+          {ctas.bookCall.label}
+        </Button>
+        <Button href={ctas.growthAudit.href} event="audit_cta_click" variant="secondary" size="lg">
+          {ctas.growthAudit.label}
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  const label = document.querySelector<HTMLElement>('[data-nav-label]');
+  const iconOpen = document.querySelector('[data-icon-open]');
+  const iconClose = document.querySelector('[data-icon-close]');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className = '' } = Astro.props;
+const mark = tone === 'dark' ? 'text-cobalt' : 'text-white';
+const word = tone === 'dark' ? 'text-navy' : 'text-white';
+---
+
+<span class={`inline-flex items-center gap-2 ${className}`}>
+  <span class={`text-[1.65rem] leading-none font-extrabold tracking-[-0.06em] italic ${mark}`}>
+    RM
+  </span>{' '}
+  <span class={`flex flex-col text-[0.8rem] leading-[1.05] font-semibold ${word}`}>
+    <span>Growth</span> <span>Partners</span>
+  </span>
+</span>

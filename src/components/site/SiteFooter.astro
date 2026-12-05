@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+import Button from '../ui/Button.astro';
+import { footerNav, ctas, site } from '@/lib/site/config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-white/80">
+  <div class="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.3fr]">
+    <div class="max-w-sm">
+      <Logo tone="light" />
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-white/75">
+        {site.positioning} We audit first, then build the acquisition system that fits your market.
+      </p>
+      <div class="mt-6">
+        <Button href={ctas.bookCall.href} event="booking_cta_click">
+          {ctas.bookCall.label}
+        </Button>
+      </div>
+    </div>
+
+    <nav aria-label="Company">
+      <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Company</h2>
+      <ul class="mt-4 space-y-1">
+        {footerNav.company.map((l) => (
+          <li>
+            <a
+              class="inline-flex min-h-10 items-center text-white/80 no-underline hover:text-white"
+              href={l.href}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Services">
+      <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Services</h2>
+      <ul class="mt-4 space-y-1">
+        {footerNav.services.map((l) => (
+          <li>
+            <a
+              class="inline-flex min-h-10 items-center text-white/80 no-underline hover:text-white"
+              href={l.href}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Contact</h2>
+      <ul class="mt-4 space-y-1">
+        <li>
+          <a
+            class="inline-flex min-h-10 items-center [overflow-wrap:anywhere] text-white/80 no-underline hover:text-white"
+            href={`mailto:${site.emails.marketing}`}
+            data-event="email_click"
+          >
+            {site.emails.marketing}
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-flex min-h-10 items-center [overflow-wrap:anywhere] text-white/80 no-underline hover:text-white"
+            href={`mailto:${site.emails.rafay}`}
+            data-event="email_click"
+          >
+            {site.emails.rafay}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-3 py-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} RM Growth Partners. All rights reserved.</p>
+      <ul class="flex gap-5">
+        {footerNav.legal.map((l) => (
+          <li>
+            <a
+              class="inline-flex min-h-10 items-center text-white/70 no-underline hover:text-white"
+              href={l.href}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

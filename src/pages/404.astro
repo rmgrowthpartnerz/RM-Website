@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { ctas, routes } from '@/lib/site/config';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you were looking for could not be found."
+  noindex
+>
+  <section class="container-site py-24 text-center sm:py-32">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="mt-5 text-4xl sm:text-5xl">We couldn't find that page.</h1>
+    <p class="mx-auto mt-4 max-w-lg text-lg">
+      The link may be out of date, or the page may have moved. These are the best places to
+      continue:
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <Button href={routes.home} variant="secondary" size="lg">
+        Back to Home
+      </Button>
+      <Button href={ctas.growthAudit.href} size="lg" event="audit_cta_click">
+        {ctas.growthAudit.label}
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

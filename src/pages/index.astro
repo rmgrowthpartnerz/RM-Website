@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { ctas, site } from '@/lib/site/config';
+
+// Phase 1 foundation: approved hero copy and CTAs only. The full seven-section
+// homepage (Blueprint p.7) and licensed hero photography land in Phase 2.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  email: site.emails.marketing,
+};
+---
+
+<BaseLayout
+  title="RM Growth Partners | Turn Ad Spend Into Predictable Growth"
+  description="An audit-led growth partner for home and local service businesses: performance marketing, high-converting websites and a full-funnel growth system."
+  structuredData={org}
+>
+  <section class="relative overflow-hidden bg-navy">
+    <div class="container-site relative py-20 sm:py-24 lg:py-32">
+      <p class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-white/80 uppercase">
+        <span class="h-px w-6 bg-cyan" aria-hidden="true"></span>
+        Performance marketing &amp; growth strategy
+      </p>
+      <h1 class="mt-5 max-w-3xl text-[2.25rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-6xl">
+        Turn Ad Spend Into <span class="text-cyan">Predictable Growth.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+        We audit, strategize and scale your business with performance marketing, high-converting
+        websites and a full-funnel growth system.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href={ctas.growthAudit.href} size="lg" event="audit_cta_click" arrow>
+          {ctas.growthAudit.label}
+        </Button>
+        <Button href={ctas.approach.href} size="lg" variant="onDark">
+          {ctas.approach.label}
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
